@@ -1,3 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Ymyt Team</string>
+    <string name="app_name">YMYT Team</string>
+    <!--
+      Placeholder for Firebase Google Sign-In builds.
+      Replace this value by downloading a real google-services.json.
+    -->
+    <string name="default_web_client_id" translatable="false">dummy-google-client-id.apps.googleusercontent.com</string>
 </resources>
