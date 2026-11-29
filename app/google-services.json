@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "82134669772",
+    "project_id": "ymyt-team",
+    "storage_bucket": "ymyt-team.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:82134669772:android:c7386d993ce9dd7730a569",
+        "android_client_info": {
+          "package_name": "Ymyt.Team"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAoGwr29Pw24FyVNS02xctG4zhnPRTeJp8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:82134669772:android:6d44d553a59eaf3f30a569",
+        "android_client_info": {
+          "package_name": "com.aistudio.ymytclub.kxmpzq"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAoGwr29Pw24FyVNS02xctG4zhnPRTeJp8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
