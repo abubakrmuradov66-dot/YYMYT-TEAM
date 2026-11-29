@@ -1,0 +1,102 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null &&
+             request.auth.token.email_verified == true &&
+             request.auth.token.email is string &&
+             request.auth.token.email.size() > 0 &&
+             request.auth.token.email.size() <= 120;
+    }
+
+    function authEmailLower() {
+      return request.auth.token.email.lower();
+    }
+
+    function isPrimaryCoach() {
+      return isSignedIn() && authEmailLower() == 'abubakr.muradov66@gmail.com';
+    }
+
+    function isSecondCoachFromDoc(docData) {
+      return isSignedIn() &&
+             docData.secondCoachEmail is string &&
+             docData.secondCoachEmail.size() >= 5 &&
+             docData.secondCoachEmail == authEmailLower();
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidCoachConfig(data) {
+      return data.primaryCoachEmail is string &&
+             data.primaryCoachEmail == 'abubakr.muradov66@gmail.com' &&
+             data.secondCoachEmail is string &&
+             data.secondCoachEmail.size() <= 120 &&
+             data.secondCoachEmail == data.secondCoachEmail.lower() &&
+             (data.secondCoachEmail == '' || (
+               data.secondCoachEmail != 'abubakr.muradov66@gmail.com' &&
+               data.secondCoachEmail.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+             )) &&
+             data.maxCoaches is int &&
+             data.maxCoaches == 2 &&
+             data.updatedByUid is string &&
+             data.updatedByUid.size() >= 1 &&
+             data.updatedByUid.size() <= 128 &&
+             data.updatedByUid == request.auth.uid &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    match /coach_config/{configId} {
+      allow get: if isValidId(configId) &&
+                    configId == 'access' &&
+                    isSignedIn() && (
+                      isPrimaryCoach() ||
+                      (resource != null && isSecondCoachFromDoc(existing()))
+                    );
+
+      allow list: if isPrimaryCoach();
+
+      allow create: if isValidId(configId) &&
+                       configId == 'access' &&
+                       isPrimaryCoach() &&
+                       incoming().keys().hasAll([
+                         'primaryCoachEmail', 'secondCoachEmail', 'maxCoaches',
+                         'updatedByUid', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'primaryCoachEmail', 'secondCoachEmail', 'maxCoaches',
+                         'updatedByUid', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidCoachConfig(incoming());
+
+      allow update: if isValidId(configId) &&
+                       configId == 'access' &&
+                       isPrimaryCoach() &&
+                       isValidCoachConfig(incoming()) &&
+                       incoming().primaryCoachEmail == existing().primaryCoachEmail &&
+                       incoming().maxCoaches == existing().maxCoaches &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'secondCoachEmail', 'updatedByUid', 'updatedAt'
+                       ]);
+
+      allow delete: if false;
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "entities": {
+    "CoachAccessConfig": {
+      "title": "CoachAccessConfig",
+      "description": "Singleton access-control configuration restricting Coach portal access strictly to the 2 authorized club coaches.",
+      "type": "object",
+      "properties": {
+        "primaryCoachEmail": {
+          "type": "string",
+          "description": "Immutable lowercase email of the primary head coach."
+        },
+        "secondCoachEmail": {
+          "type": "string",
+          "description": "Lowercase Gmail address of the second coach (empty string if unassigned)."
+        },
+        "maxCoaches": {
+          "type": "integer",
+          "description": "Maximum number of authorized coaches (always 2)."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the primary coach who last updated the document."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of document creation (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "primaryCoachEmail",
+        "secondCoachEmail",
+        "maxCoaches",
+        "updatedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/coach_config/{configId}": {
+      "schema": {
+        "$ref": "#/entities/CoachAccessConfig"
+      },
+      "description": "Stores the singleton 'access' document listing the 2 authorized coaches."
+    }
+  }
+}

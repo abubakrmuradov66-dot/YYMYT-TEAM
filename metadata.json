@@ -1,0 +1,7 @@
+{
+  "name": "Ymyt Team",
+  "description": "Официальное приложение команды Ymyt Team при WT Taekwondo Association of Tokmok city.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
